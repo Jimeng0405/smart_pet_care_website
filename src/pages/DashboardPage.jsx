@@ -5,10 +5,11 @@ import { App, Card, DatePicker, Skeleton, Statistic, theme } from 'antd';
 import {
   Bar,
   BarChart,
+  Area,
+  AreaChart,
   CartesianGrid,
   Cell,
-  Line,
-  LineChart,
+  Label,
   Pie,
   PieChart,
   Legend,
@@ -21,6 +22,7 @@ import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 import { api } from '../api/client';
 import ExportButtons from '../components/ExportButtons';
+import { useChartTheme } from '../components/chartTheme';
 
 const CARD_KEYS = [
   'total_users',
@@ -32,7 +34,6 @@ const CARD_KEYS = [
   'available_adoptions',
   'pending_applications',
 ];
-const PIE_COLORS = ['#1677ff', '#52c41a', '#faad14', '#13c2c2', '#eb2f96', '#722ed1', '#fa541c'];
 
 function ChartCard({ id, title, csv, children }) {
   return (
@@ -67,12 +68,13 @@ export default function DashboardPage() {
     load();
   }, [load]);
 
-  const axis = { stroke: token.colorTextSecondary, fontSize: 12 };
-  const tooltipStyle = { background: token.colorBgElevated, border: `1px solid ${token.colorBorder}`, color: token.colorText };
-  const statusRows = (stats?.sitter_bookings_by_status || []).map((r) => ({
+  const ct = useChartTheme();
+  const statusRows = (stats?.sitter_bookings_by_status || []).map((r, i) => ({
     ...r,
     label: t(`status.${r.status}`, { defaultValue: r.status }),
+    color: ct.statusColor(r.status, i),
   }));
+  const bookingTotal = statusRows.reduce((sum, r) => sum + Number(r.count || 0), 0);
 
   return (
     <div id="dashboard">
@@ -128,12 +130,18 @@ export default function DashboardPage() {
               }}
             >
               <ResponsiveContainer>
-                <BarChart data={stats.new_users_per_week}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={token.colorBorderSecondary} />
-                  <XAxis dataKey="week" tick={axis} tickFormatter={(v) => dayjs(v).format('MM-DD')} />
-                  <YAxis allowDecimals={false} tick={axis} />
-                  <Tooltip contentStyle={tooltipStyle} />
-                  <Bar dataKey="count" name={t('dashboard.charts.newUsers')} fill="#1677ff" radius={[4, 4, 0, 0]} />
+                <BarChart data={stats.new_users_per_week} margin={{ top: 8, right: 8, left: -8, bottom: 0 }} barCategoryGap="28%">
+                  <CartesianGrid {...ct.grid} />
+                  <XAxis dataKey="week" {...ct.xAxis} tickFormatter={(v) => dayjs(v).format('MM-DD')} />
+                  <YAxis allowDecimals={false} {...ct.yAxis} />
+                  <Tooltip {...ct.tooltip} labelFormatter={(v) => `${t('dashboard.weekOf')} ${dayjs(v).format('YYYY-MM-DD')}`} />
+                  <Bar
+                    dataKey="count"
+                    name={t('dashboard.charts.newUsers')}
+                    fill={ct.colors.blue}
+                    radius={[4, 4, 0, 0]}
+                    maxBarSize={40}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </ChartCard>
@@ -154,13 +162,49 @@ export default function DashboardPage() {
               ) : (
                 <ResponsiveContainer>
                   <PieChart>
-                    <Pie data={statusRows} dataKey="count" nameKey="label" outerRadius={100} label>
-                      {statusRows.map((r, i) => (
-                        <Cell key={r.status} fill={PIE_COLORS[i % PIE_COLORS.length]} />
+                    <Pie
+                      data={statusRows}
+                      dataKey="count"
+                      nameKey="label"
+                      innerRadius="58%"
+                      outerRadius="82%"
+                      paddingAngle={statusRows.length > 1 ? 1 : 0}
+                      cornerRadius={4}
+                      stroke={ct.surface}
+                      strokeWidth={2}
+                    >
+                      {statusRows.map((r) => (
+                        <Cell key={r.status} fill={r.color} />
                       ))}
+                      <Label
+                        position="center"
+                        content={({ viewBox }) => (
+                          <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="central">
+                            <tspan x={viewBox.cx} dy="-0.5em" fontSize={26} fontWeight={600} fill={token.colorText}>
+                              {bookingTotal}
+                            </tspan>
+                            <tspan x={viewBox.cx} dy="1.6em" fontSize={12} fill={token.colorTextTertiary}>
+                              {t('common.total')}
+                            </tspan>
+                          </text>
+                        )}
+                      />
                     </Pie>
-                    <Tooltip contentStyle={tooltipStyle} />
-                    <Legend />
+                    <Tooltip
+                      {...ct.tooltip}
+                      formatter={(v, name) => [`${v} (${bookingTotal ? Math.round((v / bookingTotal) * 100) : 0}%)`, name]}
+                    />
+                    <Legend
+                      {...ct.legend}
+                      layout="vertical"
+                      align="right"
+                      verticalAlign="middle"
+                      formatter={(value, entry) => (
+                        <span style={{ color: token.colorTextSecondary }}>
+                          {value} <strong style={{ color: token.colorText, fontWeight: 600 }}>{entry.payload.count}</strong>
+                        </span>
+                      )}
+                    />
                   </PieChart>
                 </ResponsiveContainer>
               )}
@@ -178,12 +222,24 @@ export default function DashboardPage() {
               }}
             >
               <ResponsiveContainer>
-                <BarChart data={stats.listings_per_category} layout="vertical" margin={{ left: 40 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={token.colorBorderSecondary} />
-                  <XAxis type="number" allowDecimals={false} tick={axis} />
-                  <YAxis type="category" dataKey="name" tick={axis} width={120} />
-                  <Tooltip contentStyle={tooltipStyle} />
-                  <Bar dataKey="count" name={t('dashboard.charts.listingsPerCategory')} fill="#52c41a" radius={[0, 4, 4, 0]} />
+                <BarChart
+                  data={stats.listings_per_category}
+                  layout="vertical"
+                  margin={{ top: 8, right: 32, left: 8, bottom: 0 }}
+                  barCategoryGap="28%"
+                >
+                  <CartesianGrid {...ct.gridVertical} />
+                  <XAxis type="number" allowDecimals={false} {...ct.xAxis} axisLine={false} />
+                  <YAxis type="category" dataKey="name" {...ct.yAxis} axisLine={{ stroke: ct.colors.axis }} width={120} />
+                  <Tooltip {...ct.tooltip} />
+                  <Bar
+                    dataKey="count"
+                    name={t('dashboard.charts.listingsPerCategory')}
+                    fill={ct.colors.aqua}
+                    radius={[0, 4, 4, 0]}
+                    maxBarSize={28}
+                    label={{ position: 'right', fill: token.colorTextSecondary, fontSize: 12 }}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </ChartCard>
@@ -200,13 +256,32 @@ export default function DashboardPage() {
               }}
             >
               <ResponsiveContainer>
-                <LineChart data={stats.ai_questions_per_day}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={token.colorBorderSecondary} />
-                  <XAxis dataKey="day" tick={axis} tickFormatter={(v) => dayjs(v).format('MM-DD')} />
-                  <YAxis allowDecimals={false} tick={axis} />
-                  <Tooltip contentStyle={tooltipStyle} />
-                  <Line type="monotone" dataKey="count" name={t('dashboard.charts.aiPerDay')} stroke="#722ed1" strokeWidth={2} dot={false} />
-                </LineChart>
+                <AreaChart data={stats.ai_questions_per_day} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="ai-area-fill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor={ct.colors.violet} stopOpacity={0.28} />
+                      <stop offset="100%" stopColor={ct.colors.violet} stopOpacity={0} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid {...ct.grid} />
+                  <XAxis dataKey="day" {...ct.xAxis} minTickGap={16} tickFormatter={(v) => dayjs(v).format('MM-DD')} />
+                  <YAxis allowDecimals={false} {...ct.yAxis} />
+                  <Tooltip
+                    {...ct.tooltip}
+                    cursor={{ stroke: ct.colors.axis, strokeWidth: 1 }}
+                    labelFormatter={(v) => dayjs(v).format('YYYY-MM-DD')}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="count"
+                    name={t('dashboard.charts.aiPerDay')}
+                    stroke={ct.colors.violet}
+                    strokeWidth={2}
+                    fill="url(#ai-area-fill)"
+                    dot={false}
+                    activeDot={{ r: 5, strokeWidth: 2, stroke: ct.surface }}
+                  />
+                </AreaChart>
               </ResponsiveContainer>
             </ChartCard>
           </div>

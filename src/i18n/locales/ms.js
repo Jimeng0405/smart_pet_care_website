@@ -34,6 +34,7 @@ const ms = {
     add: 'Tambah',
     apply: 'Guna',
     count: 'Bilangan',
+    total: 'Jumlah',
     created: 'Dicipta',
     date: 'Tarikh',
     delete: 'Padam',

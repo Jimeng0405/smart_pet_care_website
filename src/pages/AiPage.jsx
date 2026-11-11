@@ -22,7 +22,6 @@ import {
   Table,
   Tabs,
   Tag,
-  theme,
 } from 'antd';
 import { ArrowDownOutlined, ArrowUpOutlined, DeleteOutlined, EditOutlined, PlusOutlined } from '@ant-design/icons';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -32,6 +31,7 @@ import { api } from '../api/client';
 import ExportButtons from '../components/ExportButtons';
 import { SpeciesText } from '../components/Tags';
 import { SPECIES } from '../utils/format';
+import { useChartTheme } from '../components/chartTheme';
 
 function FaqsTab() {
   const { t } = useTranslation();
@@ -220,7 +220,6 @@ function SettingsTab() {
 function UsageTab() {
   const { t } = useTranslation();
   const { message } = App.useApp();
-  const { token } = theme.useToken();
   const [range, setRange] = useState([dayjs().subtract(29, 'day'), dayjs()]);
   const [usage, setUsage] = useState(null);
 
@@ -231,7 +230,7 @@ function UsageTab() {
       .catch((err) => message.error(err.message));
   }, [range, message]);
 
-  const axis = { stroke: token.colorTextSecondary, fontSize: 12 };
+  const ct = useChartTheme();
   const csvColumns = [
     { title: t('common.date'), key: 'day' },
     { title: t('ai.aiQuestions'), key: 'ai_questions' },
@@ -256,14 +255,14 @@ function UsageTab() {
           <Card size="small" style={{ marginBottom: 16 }}>
             <div style={{ height: 300 }}>
               <ResponsiveContainer>
-                <BarChart data={usage.days}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={token.colorBorderSecondary} />
-                  <XAxis dataKey="day" tick={axis} tickFormatter={(v) => dayjs(v).format('MM-DD')} />
-                  <YAxis allowDecimals={false} tick={axis} />
-                  <Tooltip contentStyle={{ background: token.colorBgElevated, border: `1px solid ${token.colorBorder}` }} />
-                  <Legend />
-                  <Bar dataKey="ai_questions" name={t('ai.aiQuestions')} fill="#722ed1" />
-                  <Bar dataKey="faq_answers" name={t('ai.faqAnswers')} fill="#13c2c2" />
+                <BarChart data={usage.days} margin={{ top: 8, right: 8, left: -8, bottom: 0 }} barCategoryGap="24%" barGap={2}>
+                  <CartesianGrid {...ct.grid} />
+                  <XAxis dataKey="day" {...ct.xAxis} minTickGap={16} tickFormatter={(v) => dayjs(v).format('MM-DD')} />
+                  <YAxis allowDecimals={false} {...ct.yAxis} />
+                  <Tooltip {...ct.tooltip} labelFormatter={(v) => dayjs(v).format('YYYY-MM-DD')} />
+                  <Legend {...ct.legend} verticalAlign="top" align="right" wrapperStyle={{ ...ct.legend.wrapperStyle, paddingTop: 0, paddingBottom: 8 }} />
+                  <Bar dataKey="ai_questions" name={t('ai.aiQuestions')} fill={ct.colors.blue} radius={[4, 4, 0, 0]} maxBarSize={24} />
+                  <Bar dataKey="faq_answers" name={t('ai.faqAnswers')} fill={ct.colors.orange} radius={[4, 4, 0, 0]} maxBarSize={24} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

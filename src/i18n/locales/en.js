@@ -34,6 +34,7 @@ const en = {
     add: 'Add',
     apply: 'Apply',
     count: 'Count',
+    total: 'Total',
     created: 'Created',
     date: 'Date',
     delete: 'Delete',

@@ -34,6 +34,7 @@ const zh = {
     add: '添加',
     apply: '应用',
     count: '数量',
+    total: '总计',
     created: '创建时间',
     date: '日期',
     delete: '删除',
