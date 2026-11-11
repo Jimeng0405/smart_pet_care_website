@@ -218,7 +218,6 @@ export default function PetDetailPage() {
             { title: t('pets.reminderType'), dataIndex: 'type' },
             { title: t('pets.repeat'), dataIndex: 'repeat' },
             { title: t('users.start'), dataIndex: 'start_at', render: fmtDateTime },
-            { title: t('common.status'), dataIndex: 'is_active', render: (v) => (v ? <Tag color="green">{t('status.active')}</Tag> : <Tag>{t('pets.paused')}</Tag>) },
           ]}
         />
       </Card>

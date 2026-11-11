@@ -201,7 +201,6 @@ const ms = {
     reminderTitle: 'Tajuk',
     reminderType: 'Jenis',
     repeat: 'Ulang',
-    paused: 'Dijeda',
     editTitle: 'Sunting haiwan',
     deleteConfirm: 'Padam haiwan ini bersama vaksinasi dan peringatannya? Tindakan ini tidak boleh dibatalkan.',
   },

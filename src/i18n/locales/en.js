@@ -201,7 +201,6 @@ const en = {
     reminderTitle: 'Title',
     reminderType: 'Type',
     repeat: 'Repeat',
-    paused: 'Paused',
     editTitle: 'Edit pet',
     deleteConfirm: 'Delete this pet with its vaccinations and reminders? This cannot be undone.',
   },

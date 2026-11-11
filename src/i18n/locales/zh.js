@@ -200,7 +200,6 @@ const zh = {
     reminderTitle: '标题',
     reminderType: '类型',
     repeat: '重复',
-    paused: '已暂停',
     editTitle: '编辑宠物',
     deleteConfirm: '删除此宠物及其疫苗记录和提醒？此操作无法撤销。',
   },
