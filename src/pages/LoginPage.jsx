@@ -1,11 +1,11 @@
 // A1 : admin sign in (email + password , Firebase). No register page : admins are made with
-// the backend script scripts/makeAdmin.js. The session ends when the browser tab is closed.
+// the backend script scripts/makeAdmin.js. Stays signed in after the tab / browser is closed until Logout.
 
 import { useState } from 'react';
 import { Alert, Button, Card, Form, Input, Select, Space, Typography } from 'antd';
 import { LockOutlined, MailOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import { browserSessionPersistence, setPersistence } from 'firebase/auth';
+import { browserLocalPersistence, setPersistence } from 'firebase/auth';
 import { auth } from '../firebase';
 import { useAuth } from '../auth/AuthContext';
 import { LANGUAGES } from '../i18n';
@@ -29,7 +29,7 @@ export default function LoginPage() {
   const submit = async ({ email, password }) => {
     setBusy(true);
     try {
-      await setPersistence(auth, browserSessionPersistence);
+      await setPersistence(auth, browserLocalPersistence);
       await login(email.trim(), password);
     } catch (err) {
       setError(FIREBASE_ERRORS[err.code] || err.message);
