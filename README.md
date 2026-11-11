@@ -41,7 +41,7 @@ TomTom (default) and OpenStreetMap.
    
 
    ```bash
-   npm run make-admin -- 22082341@imail.sunway.edu.my --remove
+   npm run make-admin -- you@example.com --remove
    ```
 
 4. Website
