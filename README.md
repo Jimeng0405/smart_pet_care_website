@@ -33,13 +33,18 @@ TomTom (default) and OpenStreetMap.
    npm run dev
    ```
 
-2. Make an admin (the account must have signed in to the mobile app once)
+2. Make an admin (the account must have signed in to the mobile app once) & Remove an admin
 
    ```bash
    npm run make-admin -- you@example.com
    ```
+   
 
-3. Website
+   ```bash
+   npm run make-admin -- 22082341@imail.sunway.edu.my --remove
+   ```
+
+4. Website
 
    ```bash
    cp .env.example .env   # then fill in the Firebase web config + backend URL
