@@ -348,8 +348,7 @@ const ms = {
     messagePlaceholder: 'Dipaparkan apabila bahagian ini dimatikan',
     featureNames: {
       marketplace: 'Pasaran',
-      sitters: 'Penjaga haiwan',
-      vets_hotels: 'Peta veterinar & hotel',
+      bookings: 'Tempahan (penjaga haiwan, veterinar & hotel)',
       lost_found: 'Hilang & dijumpai',
       adoption: 'Anak angkat',
       petbot: 'PetBot AI',

@@ -346,8 +346,7 @@ const zh = {
     messagePlaceholder: '功能关闭时显示',
     featureNames: {
       marketplace: '市集',
-      sitters: '宠物保姆',
-      vets_hotels: '兽医与酒店地图',
+      bookings: '预约（宠物保姆、兽医与酒店）',
       lost_found: '寻宠启事',
       adoption: '领养',
       petbot: 'PetBot AI',

@@ -348,8 +348,7 @@ const en = {
     messagePlaceholder: 'Shown when this section is off',
     featureNames: {
       marketplace: 'Marketplace',
-      sitters: 'Pet sitters',
-      vets_hotels: 'Vets & hotels map',
+      bookings: 'Bookings (pet sitters, vets & hotels)',
       lost_found: 'Lost & found',
       adoption: 'Adoption',
       petbot: 'PetBot AI',
