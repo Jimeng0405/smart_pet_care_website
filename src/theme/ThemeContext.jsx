@@ -11,7 +11,8 @@ import 'dayjs/locale/ms-my';
 import { useTranslation } from 'react-i18next';
 
 const ThemeContext = createContext(null);
-const STORAGE_KEY = 'spc-admin-theme';
+// v2: the old key could hold a value saved automatically from the OS setting
+const STORAGE_KEY = 'spc-admin-theme-v2';
 
 const ANT_LOCALES = { en: enUS, zh: zhCN, ms: msMY };
 const DAYJS_LOCALES = { en: 'en', zh: 'zh-cn', ms: 'ms-my' };
@@ -32,11 +33,6 @@ export function ThemeProvider({ children }) {
   const lang = i18n.resolvedLanguage || 'en';
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, mode);
-    } catch {
-      // storage blocked
-    }
     document.documentElement.dataset.theme = mode;
   }, [mode]);
 
@@ -45,7 +41,22 @@ export function ThemeProvider({ children }) {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const value = useMemo(() => ({ mode, toggle: () => setMode((m) => (m === 'dark' ? 'light' : 'dark')) }), [mode]);
+  // only an explicit toggle is remembered, so a fresh browser always starts light
+  const value = useMemo(
+    () => ({
+      mode,
+      toggle: () => {
+        const next = mode === 'dark' ? 'light' : 'dark';
+        try {
+          localStorage.setItem(STORAGE_KEY, next);
+        } catch {
+          // storage blocked
+        }
+        setMode(next);
+      },
+    }),
+    [mode],
+  );
 
   return (
     <ThemeContext.Provider value={value}>
