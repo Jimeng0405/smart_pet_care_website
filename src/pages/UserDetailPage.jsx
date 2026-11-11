@@ -260,7 +260,7 @@ export default function UserDetailPage() {
           <Button className="no-print" icon={<ArrowLeftOutlined />} onClick={() => navigate('/users')} />
           <h2>{user.name || t('common.noName')}</h2>
           {user.is_admin && <Tag color="blue">{t('users.roles.admin')}</Tag>}
-          {data.sitter && <Tag color="purple">{t('users.roles.sitter')}</Tag>}
+          {data.sitter?.active && <Tag color="purple">{t('users.roles.sitter')}</Tag>}
           <StatusTag value={user.suspended ? 'suspended' : 'active'} />
         </Space>
         <Space wrap className="no-print">
@@ -325,7 +325,7 @@ export default function UserDetailPage() {
             <Descriptions.Item label={t('users.language')}>{user.language}</Descriptions.Item>
             <Descriptions.Item label={t('users.registered')}>{fmtDateTime(user.created_at)}</Descriptions.Item>
             <Descriptions.Item label={t('users.lastLogin')}>{fmtDateTime(user.last_login_at)}</Descriptions.Item>
-            {data.sitter && (
+            {data.sitter?.active && (
               <Descriptions.Item label={t('menu.sitters')}>
                 <Link to={`/sitters/${data.sitter.id}`}>{t('users.viewSitter')}</Link> <StatusTag value={data.sitter.subscription_status} />
               </Descriptions.Item>
