@@ -8,7 +8,7 @@ it never reads PostgreSQL or Firestore directly, and the mobile app needs no cha
 
 | No. | Page | What it does |
 | --- | --- | --- |
-| A1 | Login | Firebase email + password. Non-admins are signed out. Session ends when the tab closes. |
+| A1 | Login | Firebase email + password. Non-admins are signed out. Stays signed in until Logout. |
 | A2 | Dashboard | Totals, 4 charts for a date range, CSV / print (PDF) for each. |
 | A3 | Users | Search / filter, 360° view, edit, suspend / reactivate (with reason + history), password-reset / verification email, delete. |
 | A4 | Pets | Search, detail, edit, vaccinations add / edit / delete, delete pet. |

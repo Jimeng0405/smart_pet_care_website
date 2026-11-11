@@ -1,4 +1,4 @@
-// A4 : all pets -> search by name / breed , species , owner.
+// A4 : all pets -> search by pet name , species , owner name.
 
 import { Link } from 'react-router-dom';
 import { Avatar, Input, Select, Table, Tag } from 'antd';
