@@ -238,7 +238,6 @@ const ms = {
     editTitle: 'Sunting profil penjaga',
   },
   places: {
-    apiOnly: 'Tempat hanya datang daripada API TomTom. Anda boleh tandakan tempat sebagai disahkan, atau sembunyikan tempat yang salah/tutup (ia kekal tersembunyi walaupun TomTom menghantarnya semula).',
     searchPlaceholder: 'Nama atau kawasan / alamat',
     type: 'Jenis',
     types: { vet: 'Klinik veterinar', hotel: 'Hotel haiwan' },

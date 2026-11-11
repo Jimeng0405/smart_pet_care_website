@@ -236,7 +236,6 @@ const zh = {
     editTitle: '编辑保姆资料',
   },
   places: {
-    apiOnly: '地点只来自 TomTom API。你可以将地点标记为已验证，或隐藏错误/已关闭的地点（即使 TomTom 再次返回也会保持隐藏）。',
     searchPlaceholder: '名称或地区/地址',
     type: '类型',
     types: { vet: '兽医诊所', hotel: '宠物酒店' },

@@ -2,7 +2,7 @@
 // No create / edit : every place comes from the API.
 
 import { useEffect, useState } from 'react';
-import { Alert, App, Card, Drawer, Descriptions, Input, Segmented, Select, Space, Switch, Table, Tag } from 'antd';
+import { App, Card, Drawer, Descriptions, Input, Segmented, Select, Space, Switch, Table, Tag } from 'antd';
 import { useTranslation } from 'react-i18next';
 import { api } from '../api/client';
 import useRemoteTable from '../components/useRemoteTable';
@@ -73,7 +73,6 @@ export default function PlacesPage() {
         <h2>{t('menu.places')}</h2>
         <ExportButtons filename="places" columns={csvColumns} getRows={fetchAll} printId="places-page" />
       </div>
-      <Alert type="info" showIcon message={t('places.apiOnly')} style={{ marginBottom: 16 }} className="no-print" />
       <div className="filters no-print">
         <Input.Search allowClear placeholder={t('places.searchPlaceholder')} onSearch={(v) => setFilter('q', v)} style={{ width: 260 }} />
         <Select

@@ -238,7 +238,6 @@ const en = {
     editTitle: 'Edit sitter profile',
   },
   places: {
-    apiOnly: 'Places come only from the TomTom API. You can mark a place as verified, or hide a wrong or closed one (it stays hidden even when TomTom sends it again).',
     searchPlaceholder: 'Name or area / address',
     type: 'Type',
     types: { vet: 'Vet clinic', hotel: 'Pet hotel' },
