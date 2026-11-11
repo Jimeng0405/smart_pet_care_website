@@ -259,8 +259,11 @@ export default function UserDetailPage() {
         <Space>
           <Button className="no-print" icon={<ArrowLeftOutlined />} onClick={() => navigate('/users')} />
           <h2>{user.name || t('common.noName')}</h2>
-          {user.is_admin && <Tag color="blue">{t('users.roles.admin')}</Tag>}
+          {(data.pets.length > 0 || (!user.is_admin && !data.sitter?.active)) && (
+            <Tag color="green">{t('users.roles.user')}</Tag>
+          )}
           {data.sitter?.active && <Tag color="purple">{t('users.roles.sitter')}</Tag>}
+          {user.is_admin && <Tag color="blue">{t('users.roles.admin')}</Tag>}
           <StatusTag value={user.suspended ? 'suspended' : 'active'} />
         </Space>
         <Space wrap className="no-print">

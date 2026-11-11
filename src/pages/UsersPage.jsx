@@ -13,7 +13,16 @@ export default function UsersPage() {
   const { t } = useTranslation();
   const { setFilter, tableProps, fetchAll } = useRemoteTable('/users');
 
-  const roles = (u) => [u.is_admin && t('users.roles.admin'), u.is_sitter && t('users.roles.sitter')].filter(Boolean);
+  // a user can hold several roles at once : pet owner (has pets) + sitter + admin.
+  // fall back to pet owner when no other role applies.
+  const roles = (u) => {
+    const r = [
+      u.pet_count > 0 && t('users.roles.user'),
+      u.is_sitter && t('users.roles.sitter'),
+      u.is_admin && t('users.roles.admin'),
+    ].filter(Boolean);
+    return r.length ? r : [t('users.roles.user')];
+  };
 
   const columns = [
     {
@@ -37,8 +46,7 @@ export default function UsersPage() {
       title: t('users.role'),
       key: 'role',
       render: (_, u) => {
-        const r = roles(u);
-        return r.length ? r.map((x) => <Tag key={x}>{x}</Tag>) : <Tag>{t('users.roles.user')}</Tag>;
+        return roles(u).map((x) => <Tag key={x}>{x}</Tag>);
       },
     },
     { title: t('pets.title'), dataIndex: 'pet_count' },
@@ -53,7 +61,7 @@ export default function UsersPage() {
     { title: t('users.email'), key: 'email' },
     { title: t('users.phone'), key: 'phone' },
     { title: t('users.loginMethod'), key: 'login_type', value: (u) => LOGIN_TYPES[u.login_type] },
-    { title: t('users.role'), key: 'role', value: (u) => roles(u).join(' ') || t('users.roles.user') },
+    { title: t('users.role'), key: 'role', value: (u) => roles(u).join(', ') },
     { title: t('common.status'), key: 'suspended', value: (u) => (u.suspended ? 'suspended' : 'active') },
     { title: t('users.registered'), key: 'created_at', value: (u) => fmtDateTime(u.created_at) },
   ];
